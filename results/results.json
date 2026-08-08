@@ -1,0 +1,1008 @@
+{
+  "meta": {
+    "timestamp": "2026-08-08T10:09:27Z",
+    "random_seed": 42,
+    "iterations": 100,
+    "dataset": {
+      "source": "SNAP soc-pokec",
+      "nodes_csv": "data/processed/nodes.csv",
+      "edges_csv": "data/processed/edges.csv"
+    }
+  },
+  "platforms": {
+    "CognoDB": {
+      "status": "ok",
+      "benchmarks": {
+        "ingest": {
+          "platform": "CognoDB",
+          "nodes_loaded": 20000,
+          "edges_loaded": 298871,
+          "load_time_seconds": 71.44,
+          "nodes_per_sec": 280.0,
+          "edges_per_sec": 4183.6
+        },
+        "traversal_1hop": {
+          "platform": "CognoDB",
+          "metric": "traversal_1hop",
+          "p50_ms": 504.488,
+          "p95_ms": 523.996,
+          "mean_ms": 506.302,
+          "min_ms": 494.355,
+          "max_ms": 551.19,
+          "iterations": 100,
+          "total_seconds": 50.63,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "hops": 1,
+            "query_language": "Cypher"
+          }
+        },
+        "traversal_2hop": {
+          "platform": "CognoDB",
+          "metric": "traversal_2hop",
+          "p50_ms": 506.705,
+          "p95_ms": 525.911,
+          "mean_ms": 508.668,
+          "min_ms": 494.265,
+          "max_ms": 544.309,
+          "iterations": 100,
+          "total_seconds": 50.867,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "hops": 2,
+            "query_language": "Cypher"
+          }
+        },
+        "traversal_3hop": {
+          "platform": "CognoDB",
+          "metric": "traversal_3hop",
+          "p50_ms": 603.153,
+          "p95_ms": 1506.571,
+          "mean_ms": 761.869,
+          "min_ms": 497.993,
+          "max_ms": 3119.538,
+          "iterations": 100,
+          "total_seconds": 76.187,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "hops": 3,
+            "query_language": "Cypher"
+          }
+        },
+        "lookup_point": {
+          "platform": "CognoDB",
+          "metric": "lookup_point",
+          "p50_ms": 502.927,
+          "p95_ms": 520.997,
+          "mean_ms": 505.825,
+          "min_ms": 493.799,
+          "max_ms": 597.717,
+          "iterations": 100,
+          "total_seconds": 50.582,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "index_property": "id",
+            "query_language": "Cypher"
+          }
+        },
+        "lookup_indexed": {
+          "platform": "CognoDB",
+          "metric": "lookup_indexed",
+          "p50_ms": 508.231,
+          "p95_ms": 522.05,
+          "mean_ms": 508.996,
+          "min_ms": 494.925,
+          "max_ms": 530.064,
+          "iterations": 100,
+          "total_seconds": 50.9,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "index_property": "age",
+            "query_language": "Cypher"
+          }
+        },
+        "aggregation": {
+          "platform": "CognoDB",
+          "metric": "aggregation",
+          "p50_ms": 550.383,
+          "p95_ms": 585.992,
+          "mean_ms": 555.259,
+          "min_ms": 533.767,
+          "max_ms": 593.197,
+          "iterations": 50,
+          "total_seconds": 27.763,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "query": "GROUP BY age, COUNT, ORDER BY cnt DESC LIMIT 10",
+            "query_language": "Cypher"
+          }
+        },
+        "mixed_c1": {
+          "platform": "CognoDB",
+          "metric": "mixed_c1",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 534.963,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 200,
+          "total_seconds": 106.993,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "concurrency": 1,
+            "total_ops": 200,
+            "read_ratio": 0.8,
+            "write_ratio": 0.19999999999999996,
+            "qps": 1.9,
+            "successes": 200,
+            "errors": 0
+          }
+        },
+        "mixed_c10": {
+          "platform": "CognoDB",
+          "metric": "mixed_c10",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 56.412,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 200,
+          "total_seconds": 11.282,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "concurrency": 10,
+            "total_ops": 200,
+            "read_ratio": 0.8,
+            "write_ratio": 0.19999999999999996,
+            "qps": 17.7,
+            "successes": 200,
+            "errors": 0
+          }
+        },
+        "mixed_c40": {
+          "platform": "CognoDB",
+          "metric": "mixed_c40",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 19.6,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 200,
+          "total_seconds": 3.92,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "concurrency": 40,
+            "total_ops": 200,
+            "read_ratio": 0.8,
+            "write_ratio": 0.19999999999999996,
+            "qps": 51.0,
+            "successes": 200,
+            "errors": 0
+          }
+        },
+        "footprint": {
+          "platform": "CognoDB",
+          "metric": "footprint",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 0.0,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 0,
+          "total_seconds": 0.0,
+          "status": "not_observable",
+          "error": null,
+          "metadata": {
+            "not_observable": true,
+            "reason": "CognoDB free tier does not expose storage metrics via API"
+          }
+        }
+      }
+    },
+    "Neo4j": {
+      "status": "ok",
+      "benchmarks": {
+        "ingest": {
+          "platform": "Neo4j",
+          "nodes_loaded": 20000,
+          "edges_loaded": 298871,
+          "load_time_seconds": 91.15,
+          "nodes_per_sec": 219.4,
+          "edges_per_sec": 3279.0
+        },
+        "traversal_1hop": {
+          "platform": "Neo4j",
+          "metric": "traversal_1hop",
+          "p50_ms": 154.169,
+          "p95_ms": 175.456,
+          "mean_ms": 156.734,
+          "min_ms": 139.226,
+          "max_ms": 252.693,
+          "iterations": 100,
+          "total_seconds": 15.673,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "hops": 1,
+            "query_language": "Cypher"
+          }
+        },
+        "traversal_2hop": {
+          "platform": "Neo4j",
+          "metric": "traversal_2hop",
+          "p50_ms": 147.654,
+          "p95_ms": 175.028,
+          "mean_ms": 151.607,
+          "min_ms": 139.215,
+          "max_ms": 221.23,
+          "iterations": 100,
+          "total_seconds": 15.161,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "hops": 2,
+            "query_language": "Cypher"
+          }
+        },
+        "traversal_3hop": {
+          "platform": "Neo4j",
+          "metric": "traversal_3hop",
+          "p50_ms": 149.82,
+          "p95_ms": 184.945,
+          "mean_ms": 153.844,
+          "min_ms": 138.924,
+          "max_ms": 227.39,
+          "iterations": 100,
+          "total_seconds": 15.384,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "hops": 3,
+            "query_language": "Cypher"
+          }
+        },
+        "lookup_point": {
+          "platform": "Neo4j",
+          "metric": "lookup_point",
+          "p50_ms": 144.024,
+          "p95_ms": 165.234,
+          "mean_ms": 148.259,
+          "min_ms": 137.783,
+          "max_ms": 218.056,
+          "iterations": 100,
+          "total_seconds": 14.826,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "index_property": "id",
+            "query_language": "Cypher"
+          }
+        },
+        "lookup_indexed": {
+          "platform": "Neo4j",
+          "metric": "lookup_indexed",
+          "p50_ms": 144.659,
+          "p95_ms": 159.42,
+          "mean_ms": 147.686,
+          "min_ms": 138.111,
+          "max_ms": 234.247,
+          "iterations": 100,
+          "total_seconds": 14.769,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "index_property": "age",
+            "query_language": "Cypher"
+          }
+        },
+        "aggregation": {
+          "platform": "Neo4j",
+          "metric": "aggregation",
+          "p50_ms": 151.019,
+          "p95_ms": 171.299,
+          "mean_ms": 154.188,
+          "min_ms": 143.564,
+          "max_ms": 224.392,
+          "iterations": 50,
+          "total_seconds": 7.709,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "query": "GROUP BY age, COUNT, ORDER BY cnt DESC LIMIT 10",
+            "query_language": "Cypher"
+          }
+        },
+        "mixed_c1": {
+          "platform": "Neo4j",
+          "metric": "mixed_c1",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 150.485,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 200,
+          "total_seconds": 30.097,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "concurrency": 1,
+            "total_ops": 200,
+            "read_ratio": 0.8,
+            "write_ratio": 0.19999999999999996,
+            "qps": 6.6,
+            "successes": 200,
+            "errors": 0
+          }
+        },
+        "mixed_c10": {
+          "platform": "Neo4j",
+          "metric": "mixed_c10",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 20.291,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 200,
+          "total_seconds": 4.058,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "concurrency": 10,
+            "total_ops": 200,
+            "read_ratio": 0.8,
+            "write_ratio": 0.19999999999999996,
+            "qps": 49.3,
+            "successes": 200,
+            "errors": 0
+          }
+        },
+        "mixed_c40": {
+          "platform": "Neo4j",
+          "metric": "mixed_c40",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 22.041,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 200,
+          "total_seconds": 4.408,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "concurrency": 40,
+            "total_ops": 200,
+            "read_ratio": 0.8,
+            "write_ratio": 0.19999999999999996,
+            "qps": 45.4,
+            "successes": 200,
+            "errors": 0
+          }
+        },
+        "footprint": {
+          "platform": "Neo4j",
+          "metric": "footprint",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 0.0,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 0,
+          "total_seconds": 0.0,
+          "status": "not_observable",
+          "error": null,
+          "metadata": {
+            "not_observable": true,
+            "reason": "Neo4j free tier does not expose storage metrics via API"
+          }
+        }
+      }
+    },
+    "Memgraph": {
+      "status": "ok",
+      "benchmarks": {
+        "ingest": {
+          "status": "failed",
+          "error": "Couldn't connect to 18.212.121.97:7687 (resolved to ('18.212.121.97:7687',)):\nFailed to establish connection to ResolvedIPv4Address(('18.212.121.97', 7687)) (reason [WinError 10065] A socket operation was attempted to an unreachable host)"
+        },
+        "traversal_1hop": {
+          "platform": "Memgraph",
+          "metric": "traversal_1hop",
+          "p50_ms": 31873.429,
+          "p95_ms": 65054.598,
+          "mean_ms": 156608.712,
+          "min_ms": 448.449,
+          "max_ms": 12788477.389,
+          "iterations": 100,
+          "total_seconds": 15660.871,
+          "status": "partial",
+          "error": "69 errors",
+          "metadata": {
+            "hops": 1,
+            "query_language": "Cypher"
+          }
+        },
+        "traversal_2hop": {
+          "platform": "Memgraph",
+          "metric": "traversal_2hop",
+          "p50_ms": 456.398,
+          "p95_ms": 476.427,
+          "mean_ms": 459.804,
+          "min_ms": 447.513,
+          "max_ms": 531.33,
+          "iterations": 100,
+          "total_seconds": 45.98,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "hops": 2,
+            "query_language": "Cypher"
+          }
+        },
+        "traversal_3hop": {
+          "platform": "Memgraph",
+          "metric": "traversal_3hop",
+          "p50_ms": 459.944,
+          "p95_ms": 490.78,
+          "mean_ms": 463.65,
+          "min_ms": 446.815,
+          "max_ms": 579.714,
+          "iterations": 100,
+          "total_seconds": 46.365,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "hops": 3,
+            "query_language": "Cypher"
+          }
+        },
+        "lookup_point": {
+          "platform": "Memgraph",
+          "metric": "lookup_point",
+          "p50_ms": 449.129,
+          "p95_ms": 463.884,
+          "mean_ms": 451.762,
+          "min_ms": 446.076,
+          "max_ms": 518.166,
+          "iterations": 100,
+          "total_seconds": 45.176,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "index_property": "id",
+            "query_language": "Cypher"
+          }
+        },
+        "lookup_indexed": {
+          "platform": "Memgraph",
+          "metric": "lookup_indexed",
+          "p50_ms": 447.854,
+          "p95_ms": 452.984,
+          "mean_ms": 448.27,
+          "min_ms": 441.673,
+          "max_ms": 484.203,
+          "iterations": 100,
+          "total_seconds": 44.827,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "index_property": "age",
+            "query_language": "Cypher"
+          }
+        },
+        "aggregation": {
+          "platform": "Memgraph",
+          "metric": "aggregation",
+          "p50_ms": 464.194,
+          "p95_ms": 474.069,
+          "mean_ms": 463.236,
+          "min_ms": 447.931,
+          "max_ms": 475.218,
+          "iterations": 50,
+          "total_seconds": 23.162,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "query": "GROUP BY age, COUNT, ORDER BY cnt DESC LIMIT 10",
+            "query_language": "Cypher"
+          }
+        },
+        "mixed_c1": {
+          "platform": "Memgraph",
+          "metric": "mixed_c1",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 457.371,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 200,
+          "total_seconds": 91.474,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "concurrency": 1,
+            "total_ops": 200,
+            "read_ratio": 0.8,
+            "write_ratio": 0.19999999999999996,
+            "qps": 2.2,
+            "successes": 200,
+            "errors": 0
+          }
+        },
+        "mixed_c10": {
+          "platform": "Memgraph",
+          "metric": "mixed_c10",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 52.958,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 200,
+          "total_seconds": 10.592,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "concurrency": 10,
+            "total_ops": 200,
+            "read_ratio": 0.8,
+            "write_ratio": 0.19999999999999996,
+            "qps": 18.9,
+            "successes": 200,
+            "errors": 0
+          }
+        },
+        "mixed_c40": {
+          "platform": "Memgraph",
+          "metric": "mixed_c40",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 16.644,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 200,
+          "total_seconds": 3.329,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "concurrency": 40,
+            "total_ops": 200,
+            "read_ratio": 0.8,
+            "write_ratio": 0.19999999999999996,
+            "qps": 60.1,
+            "successes": 200,
+            "errors": 0
+          }
+        },
+        "footprint": {
+          "platform": "Memgraph",
+          "metric": "footprint",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 0.0,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 0,
+          "total_seconds": 0.0,
+          "status": "not_observable",
+          "error": null,
+          "metadata": {
+            "not_observable": true,
+            "reason": "Memgraph free tier does not expose storage metrics via API"
+          }
+        }
+      }
+    },
+    "ArangoDB": {
+      "status": "ok",
+      "benchmarks": {
+        "ingest": {
+          "platform": "ArangoDB",
+          "nodes_loaded": 20000,
+          "edges_loaded": 298871,
+          "load_time_seconds": 121.23,
+          "nodes_per_sec": 165.0,
+          "edges_per_sec": 2465.3
+        },
+        "traversal_1hop": {
+          "platform": "ArangoDB",
+          "metric": "traversal_1hop",
+          "p50_ms": 266.627,
+          "p95_ms": 301.835,
+          "mean_ms": 271.624,
+          "min_ms": 263.962,
+          "max_ms": 325.041,
+          "iterations": 100,
+          "total_seconds": 27.162,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "hops": 1,
+            "query_language": "AQL"
+          }
+        },
+        "traversal_2hop": {
+          "platform": "ArangoDB",
+          "metric": "traversal_2hop",
+          "p50_ms": 267.047,
+          "p95_ms": 303.222,
+          "mean_ms": 271.932,
+          "min_ms": 263.428,
+          "max_ms": 338.938,
+          "iterations": 100,
+          "total_seconds": 27.193,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "hops": 2,
+            "query_language": "AQL"
+          }
+        },
+        "traversal_3hop": {
+          "platform": "ArangoDB",
+          "metric": "traversal_3hop",
+          "p50_ms": 272.881,
+          "p95_ms": 336.653,
+          "mean_ms": 281.719,
+          "min_ms": 263.976,
+          "max_ms": 415.274,
+          "iterations": 100,
+          "total_seconds": 28.172,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "hops": 3,
+            "query_language": "AQL"
+          }
+        },
+        "lookup_point": {
+          "platform": "ArangoDB",
+          "metric": "lookup_point",
+          "p50_ms": 265.616,
+          "p95_ms": 298.943,
+          "mean_ms": 270.012,
+          "min_ms": 263.317,
+          "max_ms": 345.989,
+          "iterations": 100,
+          "total_seconds": 27.001,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "index_property": "id",
+            "query_language": "AQL"
+          }
+        },
+        "lookup_indexed": {
+          "platform": "ArangoDB",
+          "metric": "lookup_indexed",
+          "p50_ms": 265.856,
+          "p95_ms": 297.599,
+          "mean_ms": 269.951,
+          "min_ms": 262.987,
+          "max_ms": 340.736,
+          "iterations": 100,
+          "total_seconds": 26.995,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "index_property": "age",
+            "query_language": "AQL"
+          }
+        },
+        "aggregation": {
+          "platform": "ArangoDB",
+          "metric": "aggregation",
+          "p50_ms": 270.671,
+          "p95_ms": 300.599,
+          "mean_ms": 275.08,
+          "min_ms": 268.663,
+          "max_ms": 343.066,
+          "iterations": 50,
+          "total_seconds": 13.754,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "query": "GROUP BY age, COUNT, ORDER BY cnt DESC LIMIT 10",
+            "query_language": "AQL"
+          }
+        },
+        "mixed_c1": {
+          "platform": "ArangoDB",
+          "metric": "mixed_c1",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 268.597,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 200,
+          "total_seconds": 53.719,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "concurrency": 1,
+            "total_ops": 200,
+            "read_ratio": 0.8,
+            "write_ratio": 0.19999999999999996,
+            "qps": 3.7,
+            "successes": 200,
+            "errors": 0
+          }
+        },
+        "mixed_c10": {
+          "platform": "ArangoDB",
+          "metric": "mixed_c10",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 32.936,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 200,
+          "total_seconds": 6.587,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "concurrency": 10,
+            "total_ops": 200,
+            "read_ratio": 0.8,
+            "write_ratio": 0.19999999999999996,
+            "qps": 30.4,
+            "successes": 200,
+            "errors": 0
+          }
+        },
+        "mixed_c40": {
+          "platform": "ArangoDB",
+          "metric": "mixed_c40",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 17.854,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 200,
+          "total_seconds": 3.571,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "concurrency": 40,
+            "total_ops": 200,
+            "read_ratio": 0.8,
+            "write_ratio": 0.19999999999999996,
+            "qps": 56.0,
+            "successes": 200,
+            "errors": 0
+          }
+        },
+        "footprint": {
+          "platform": "ArangoDB",
+          "metric": "footprint",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 0.0,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 0,
+          "total_seconds": 0.0,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "persons": {
+              "count": 0,
+              "size_bytes": 2713700,
+              "indexes_size_bytes": 1655463
+            },
+            "friendships": {
+              "count": 0,
+              "size_bytes": 31665286,
+              "indexes_size_bytes": 33272374
+            }
+          }
+        }
+      }
+    },
+    "FalkorDB": {
+      "status": "ok",
+      "benchmarks": {
+        "ingest": {
+          "platform": "FalkorDB",
+          "nodes_loaded": 20000,
+          "edges_loaded": 298871,
+          "load_time_seconds": 43.17,
+          "nodes_per_sec": 463.3,
+          "edges_per_sec": 6922.7
+        },
+        "traversal_1hop": {
+          "platform": "FalkorDB",
+          "metric": "traversal_1hop",
+          "p50_ms": 272.917,
+          "p95_ms": 281.015,
+          "mean_ms": 274.347,
+          "min_ms": 271.308,
+          "max_ms": 286.593,
+          "iterations": 100,
+          "total_seconds": 27.435,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "hops": 1,
+            "query_language": "Cypher"
+          }
+        },
+        "traversal_2hop": {
+          "platform": "FalkorDB",
+          "metric": "traversal_2hop",
+          "p50_ms": 272.471,
+          "p95_ms": 279.747,
+          "mean_ms": 273.6,
+          "min_ms": 269.978,
+          "max_ms": 287.282,
+          "iterations": 100,
+          "total_seconds": 27.36,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "hops": 2,
+            "query_language": "Cypher"
+          }
+        },
+        "traversal_3hop": {
+          "platform": "FalkorDB",
+          "metric": "traversal_3hop",
+          "p50_ms": 274.119,
+          "p95_ms": 282.965,
+          "mean_ms": 275.276,
+          "min_ms": 271.087,
+          "max_ms": 298.001,
+          "iterations": 100,
+          "total_seconds": 27.528,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "hops": 3,
+            "query_language": "Cypher"
+          }
+        },
+        "lookup_point": {
+          "platform": "FalkorDB",
+          "metric": "lookup_point",
+          "p50_ms": 272.268,
+          "p95_ms": 275.553,
+          "mean_ms": 272.656,
+          "min_ms": 271.202,
+          "max_ms": 282.309,
+          "iterations": 100,
+          "total_seconds": 27.266,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "index_property": "id",
+            "query_language": "Cypher"
+          }
+        },
+        "lookup_indexed": {
+          "platform": "FalkorDB",
+          "metric": "lookup_indexed",
+          "p50_ms": 272.103,
+          "p95_ms": 276.887,
+          "mean_ms": 272.798,
+          "min_ms": 270.984,
+          "max_ms": 288.027,
+          "iterations": 100,
+          "total_seconds": 27.28,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "index_property": "age",
+            "query_language": "Cypher"
+          }
+        },
+        "aggregation": {
+          "platform": "FalkorDB",
+          "metric": "aggregation",
+          "p50_ms": 275.213,
+          "p95_ms": 280.309,
+          "mean_ms": 276.084,
+          "min_ms": 274.353,
+          "max_ms": 285.728,
+          "iterations": 50,
+          "total_seconds": 13.804,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "query": "GROUP BY age, COUNT, ORDER BY cnt DESC LIMIT 10",
+            "query_language": "Cypher"
+          }
+        },
+        "mixed_c1": {
+          "platform": "FalkorDB",
+          "metric": "mixed_c1",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 288.262,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 200,
+          "total_seconds": 57.652,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "concurrency": 1,
+            "total_ops": 200,
+            "read_ratio": 0.8,
+            "write_ratio": 0.19999999999999996,
+            "qps": 3.5,
+            "successes": 200,
+            "errors": 0
+          }
+        },
+        "mixed_c10": {
+          "platform": "FalkorDB",
+          "metric": "mixed_c10",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 39.412,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 200,
+          "total_seconds": 7.882,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "concurrency": 10,
+            "total_ops": 200,
+            "read_ratio": 0.8,
+            "write_ratio": 0.19999999999999996,
+            "qps": 25.4,
+            "successes": 200,
+            "errors": 0
+          }
+        },
+        "mixed_c40": {
+          "platform": "FalkorDB",
+          "metric": "mixed_c40",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 40.381,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 200,
+          "total_seconds": 8.076,
+          "status": "ok",
+          "error": null,
+          "metadata": {
+            "concurrency": 40,
+            "total_ops": 200,
+            "read_ratio": 0.8,
+            "write_ratio": 0.19999999999999996,
+            "qps": 24.8,
+            "successes": 200,
+            "errors": 0
+          }
+        },
+        "footprint": {
+          "platform": "FalkorDB",
+          "metric": "footprint",
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "mean_ms": 0.0,
+          "min_ms": 0.0,
+          "max_ms": 0.0,
+          "iterations": 0,
+          "total_seconds": 0.0,
+          "status": "partial",
+          "error": null,
+          "metadata": {
+            "storage_size": "not_observable",
+            "reason": "FalkorDB does not expose storage size via Cypher queries"
+          }
+        }
+      }
+    }
+  }
+}

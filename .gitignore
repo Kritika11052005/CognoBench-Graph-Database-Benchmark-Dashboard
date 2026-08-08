@@ -1,0 +1,35 @@
+# Secrets
+.env
+*.crt
+*.pem
+cert_file.crt
+
+# Raw dataset files (too large for git)
+dataset/soc-pokec-*.txt
+dataset/soc-pokec-*.txt.gz
+data/raw/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Node / Next.js
+node_modules/
+dashboard/.next/
+dashboard/out/
+dashboard/.env*.local
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE
+.idea/
+.vscode/
+*.code-workspace
