@@ -14,7 +14,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cognobench.vercel.app"),
+  metadataBase: new URL("https://cogno-bench-graph-database-benchmar.vercel.app/"),
   title: {
     default: "CognoBench — Managed Graph Database Benchmark Suite",
     template: "%s | CognoBench",
